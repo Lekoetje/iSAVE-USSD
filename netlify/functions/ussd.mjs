@@ -27,23 +27,20 @@ export async function parseGatewayRequest(request) {
   if (request.method === "GET") {
     body = Object.fromEntries(url.searchParams.entries());
   } else {
-    const raw = await request.text();
-    if (raw.length > 8192) throw new Error("Request too large");
     const type = (request.headers.get("content-type") || "").toLowerCase();
 
-    if (type.includes("application/json")) {
-      body = raw ? JSON.parse(raw) : {};
-    } else if (
-      type.includes("application/x-www-form-urlencoded") ||
-      type.includes("multipart/form-data")
-    ) {
-      const params = type.includes("multipart/form-data")
-        ? await request.formData()
-        : new URLSearchParams(raw);
-      body = Object.fromEntries(params.entries());
-    } else if (raw) {
-      // Some gateways POST URL-encoded data without a content-type header.
-      body = Object.fromEntries(new URLSearchParams(raw).entries());
+    if (type.includes("multipart/form-data")) {
+      body = Object.fromEntries((await request.formData()).entries());
+    } else {
+      const raw = await request.text();
+      if (raw.length > 8192) throw new Error("Request too large");
+
+      if (type.includes("application/json")) {
+        body = raw ? JSON.parse(raw) : {};
+      } else if (type.includes("application/x-www-form-urlencoded") || raw) {
+        // Some gateways POST URL-encoded data without a content-type header.
+        body = Object.fromEntries(new URLSearchParams(raw).entries());
+      }
     }
   }
 
