@@ -84,12 +84,19 @@ const menus = {
 
 export function buildMenu(input = "") {
   const steps = String(input).split("*").filter(Boolean);
-  const language = steps[0] === "2" ? "st" : "en";
-  const menu = menus[language];
-  const choice = steps.length === 0 ? "" : steps[language === "st" ? 1 : 1];
 
-  if (!steps.length) return "CON Choose language / Kgetha puo\n1. English\n2. Sesotho";
+  if (!steps.length) {
+    return "CON Choose language / Kgetha puo\\n1. English\\n2. Sesotho\\n0. Exit";
+  }
+  if (steps.length === 1 && steps[0] === "0") return menus.en.exit;
+  if (steps[0] !== "1" && steps[0] !== "2") {
+    return "END Invalid choice. Please dial again.";
+  }
+
+  const menu = steps[0] === "2" ? menus.st : menus.en;
   if (steps.length === 1) return menu.welcome;
+
+  const choice = steps[1];
   if (choice === "0") return menu.exit;
 
   switch (choice) {
