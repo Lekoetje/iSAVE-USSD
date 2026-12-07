@@ -86,7 +86,7 @@ export function buildMenu(input = "") {
   const steps = String(input).split("*").filter(Boolean);
 
   if (!steps.length) {
-    return "CON Choose language / Kgetha puo\\n1. English\\n2. Sesotho\\n0. Exit";
+    return "CON Choose language / Kgetha puo\n1. English\n2. Sesotho\n0. Exit";
   }
   if (steps.length === 1 && steps[0] === "0") return menus.en.exit;
   if (steps[0] !== "1" && steps[0] !== "2") {
