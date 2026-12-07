@@ -61,3 +61,14 @@ Useful official pages:
 - Vodacom Lesotho USSD API: https://www.vodacommessaging.co.ls/ussdapi.asp
 - Vodacom Lesotho USSD API terms: https://www.vodacommessaging.co.ls/terms.asp?rd=USSD+API
 - ETL: https://www.etl.co.ls/
+
+## Lesotho financial and privacy controls to confirm
+
+- The Central Bank of Lesotho oversees national payment systems under the Payment Systems Act, 2014. The Act and related regulations are published by the Central Bank. Confirm with the Bank and local counsel whether iSAVE's exact operating model requires registration/licensing or must operate through a licensed bank/payment provider before accepting or holding funds.
+- The Payment Systems (Issuers of Electronic Payment Instruments) Regulations, 2017 contain licensing requirements for issuing electronic payment instruments. Do not issue stored value/e-money or represent customer funds as held by iSAVE without the applicable authorization.
+- The Lesotho Data Protection Act, 2012 requires reasonable technical and organisational safeguards for personal information. Before collecting MSISDNs, identity details or transaction data, define the data controller/processor roles, privacy notice, purpose, retention, access controls, breach handling and written processor agreements where required.
+
+Official references:
+- Central Bank payment systems: https://centralbank.org.ls/payment-systems2/
+- Central Bank legislation: https://centralbank.org.ls/legislations/
+- Data Protection Act, 2012: https://lesotholii.org/akn/ls/act/2012/5/eng@2022-02-22
