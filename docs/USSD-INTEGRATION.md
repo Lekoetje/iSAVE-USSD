@@ -71,4 +71,4 @@ Useful official pages:
 Official references:
 - Central Bank payment systems: https://centralbank.org.ls/payment-systems2/
 - Central Bank legislation: https://centralbank.org.ls/legislations/
-- Data Protection Act, 2012: https://lesotholii.org/akn/ls/act/2012/5/eng@2022-02-22
+- Data Protection Act, 2012: https://lesotholii.org/akn/ls/act/2012/5/eng@2012-02-22
