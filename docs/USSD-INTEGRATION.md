@@ -48,3 +48,16 @@ Callback URL after deployment:
 - Operator-specific XML/JSON response formatting, signatures, IP allowlists, and callback verification beyond the shared-token adapter.
 
 Do not represent these services as available until the above are implemented, independently tested, and approved.
+
+## Operator-specific evidence and outstanding adapter work
+
+- **Vodacom Lesotho:** its published USSD API page describes an HTTP/XML integration in which Vodacom calls the customer's URL for menu responses. Its published terms also require an agreement and completed application/testing before service access. Therefore this branch's plain-text `CON`/`END` response is a provider-neutral development format, **not yet the Vodacom production response format**. Obtain the current API PDF/schema and implement the exact XML request/response and authentication contract before connecting it. Published terms describe standard-rated `*120*` and reverse-billed `*134*` categories, with billing and session limits; confirm the current Lesotho commercial terms directly with Vodacom before selecting a tariff.
+- **ETL:** no public ETL USSD developer contract was available during this implementation. Request the current EcoCash/ETL USSD application pack, callback schema, authentication, response syntax, timeout and sandbox details. Do not assume the Vodacom format applies to ETL.
+- **LCA:** confirm the applicable numbering allocation/authorization and VAS requirements with the Authority. Its numbering page publishes application requirements and forms; the Communications Administrative Rules address authorization and use of numbering resources.
+
+Useful official pages:
+- LCA numbering: https://lca.org.ls/numbering/
+- LCA legislation: https://lca.org.ls/legislation/
+- Vodacom Lesotho USSD API: https://www.vodacommessaging.co.ls/ussdapi.asp
+- Vodacom Lesotho USSD API terms: https://www.vodacommessaging.co.ls/terms.asp?rd=USSD+API
+- ETL: https://www.etl.co.ls/
